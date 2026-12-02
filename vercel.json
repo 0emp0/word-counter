@@ -25,8 +25,20 @@
   },
   "rewrites": [
     {
+      "source": "/lab/word-counter/api/fetch-content",
+      "destination": "/api/fetch-content.js"
+    },
+    {
       "source": "/api/fetch-content",
       "destination": "/api/fetch-content.js"
+    },
+    {
+      "source": "/lab/word-counter",
+      "destination": "/index.html"
+    },
+    {
+      "source": "/lab/word-counter/(.*)",
+      "destination": "/$1"
     }
   ]
-} 
+}

@@ -21,7 +21,7 @@ import mammoth from 'mammoth'
 import { createWorker } from 'tesseract.js'
 
 // Use the local worker file
-pdfjsLib.GlobalWorkerOptions.workerSrc = '/pdfjs/pdf.worker.min.js'
+pdfjsLib.GlobalWorkerOptions.workerSrc = `${import.meta.env.BASE_URL}pdfjs/pdf.worker.min.js`
 
 interface WordFrequency {
   word: string;
@@ -398,7 +398,7 @@ function App() {
       // First, try the serverless function (most reliable for Vercel)
       try {
         console.log('Attempting serverless function fetch...');
-        const serverlessResponse = await fetch(`/api/fetch-content?url=${encodeURIComponent(url)}`, {
+        const serverlessResponse = await fetch(`${import.meta.env.BASE_URL}api/fetch-content?url=${encodeURIComponent(url)}`, {
           method: 'GET',
           headers: {
             'Content-Type': 'application/json',
@@ -717,7 +717,7 @@ function App() {
       <header className="w-full flex items-center justify-between border-b border-muted-foreground/10 px-2 py-2 mb-6">
         <div className="flex flex-row items-center gap-3">
           <img
-            src="/logo.png"
+            src={`${import.meta.env.BASE_URL}logo.png`}
             alt="Logo"
             style={{ maxHeight: 36, maxWidth: 36 }}
             className="block"

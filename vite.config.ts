@@ -4,8 +4,14 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
+// The counter lives at emp0.com/lab/word-counter (proxied from this
+// deployment). vercel.json maps that prefix back onto the built files, so the
+// same build also keeps working at the root of its own subdomain.
+const BASE = '/lab/word-counter/'
+
 // https://vite.dev/config/
 export default defineConfig({
+  base: BASE,
   plugins: [
     react(),
     tailwindcss(),
@@ -21,38 +27,38 @@ export default defineConfig({
         theme_color: '#ffffff',
         background_color: '#ffffff',
         display: 'standalone',
-        start_url: '/',
-        scope: '/',
+        start_url: BASE,
+        scope: BASE,
         orientation: 'portrait',
         categories: ['productivity', 'utilities'],
         lang: 'en',
         icons: [
           {
-            src: '/android-chrome-192x192.png',
+            src: 'android-chrome-192x192.png',
             sizes: '192x192',
             type: 'image/png',
             purpose: 'any maskable'
           },
           {
-            src: '/android-chrome-512x512.png',
+            src: 'android-chrome-512x512.png',
             sizes: '512x512',
             type: 'image/png',
             purpose: 'any maskable'
           },
           {
-            src: '/apple-touch-icon.png',
+            src: 'apple-touch-icon.png',
             sizes: '180x180',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: '/favicon-32x32.png',
+            src: 'favicon-32x32.png',
             sizes: '32x32',
             type: 'image/png',
             purpose: 'any'
           },
           {
-            src: '/favicon-16x16.png',
+            src: 'favicon-16x16.png',
             sizes: '16x16',
             type: 'image/png',
             purpose: 'any'
@@ -63,8 +69,8 @@ export default defineConfig({
             name: 'Count Words',
             short_name: 'Words',
             description: 'Quickly count words in text',
-            url: '/',
-            icons: [{ src: '/favicon-32x32.png', sizes: '32x32' }]
+            url: BASE,
+            icons: [{ src: 'favicon-32x32.png', sizes: '32x32' }]
           }
         ]
       },
