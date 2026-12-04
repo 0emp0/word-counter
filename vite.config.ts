@@ -4,10 +4,10 @@ import { defineConfig } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 
-// The counter lives at emp0.com/lab/word-counter (proxied from this
-// deployment). vercel.json maps that prefix back onto the built files, so the
-// same build also keeps working at the root of its own subdomain.
-const BASE = '/lab/word-counter/'
+// Built for its GitHub Pages folder, 0emp0.github.io/word-counter/. emp0.com
+// shows it at /lab/word-counter and passes /word-counter/* through to Pages,
+// so these paths work there too; vercel.json does the same on the subdomain.
+const BASE = '/word-counter/'
 
 // https://vite.dev/config/
 export default defineConfig({
